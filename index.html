@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HealthBridge Clinic — Advanced Care, Closer to You</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    /* ===== RESET & TOKENS ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --teal:        #0d9488;
+      --teal-dark:   #0f766e;
+      --teal-light:  #ccfbf1;
+      --teal-soft:   #f0fdfa;
+      --emerald:     #10b981;
+      --amber:       #f59e0b;
+      --white:       #ffffff;
+      --gray-50:     #f9fafb;
+      --gray-100:    #f3f4f6;
+      --gray-200:    #e5e7eb;
+      --gray-400:    #9ca3af;
+      --gray-500:    #6b7280;
+      --gray-700:    #374151;
+      --gray-900:    #111827;
+      --red:         #ef4444;
+      --shadow-xs:   0 1px 2px rgba(0,0,0,.06);
+      --shadow-sm:   0 2px 8px rgba(0,0,0,.08);
+      --shadow-md:   0 6px 24px rgba(13,148,136,.14);
+      --shadow-lg:   0 12px 48px rgba(13,148,136,.18);
+      --radius:      16px;
+      --radius-sm:   10px;
+      --tr:          .3s ease;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--gray-900); background: var(--white); overflow-x: hidden; line-height: 1.65; }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+    ul { list-style: none; }
+    .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+    .section-label { display: inline-flex; align-items: center; gap: .45rem; background: var(--teal-light); color: var(--teal-dark); font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: .3rem .9rem; border-radius: 50px; margin-bottom: .9rem; }
+    .section-title { font-family: 'Nunito', sans-serif; font-size: clamp(1.65rem, 3vw, 2.3rem); font-weight: 800; color: var(--gray-900); line-height: 1.2; margin-bottom: .5rem; }
+    .section-sub { color: var(--gray-500); font-size: .95rem; max-width: 560px; }
+    .text-center { text-align: center; }
+    .text-center .section-sub { margin: 0 auto; }
+
+    /* BUTTONS */
+    .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .78rem 1.9rem; border-radius: 50px; font-family: 'Nunito', sans-serif; font-size: .9rem; font-weight: 700; cursor: pointer; transition: var(--tr); border: none; }
+    .btn-primary { background: var(--teal); color: var(--white); box-shadow: 0 4px 16px rgba(13,148,136,.3); }
+    .btn-primary:hover { background: var(--teal-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(13,148,136,.38); }
+    .btn-outline { background: transparent; color: var(--teal); border: 2px solid var(--teal); }
+    .btn-outline:hover { background: var(--teal); color: var(--white); transform: translateY(-2px); }
+    .btn-white { background: var(--white); color: var(--teal); }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.15); }
+
+    /* SCROLL REVEAL */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-left { opacity: 0; transform: translateX(-30px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal-left.visible { opacity: 1; transform: none; }
+    .reveal-right { opacity: 0; transform: translateX(30px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal-right.visible { opacity: 1; transform: none; }
+
+    /* ===== PROGRESS BAR ===== */
+    #scroll-progress { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg, var(--teal), var(--emerald)); width: 0%; z-index: 9999; transition: width .1s linear; }
+
+    /* ===== NAVBAR ===== */
+    #navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 1.1rem 0; transition: var(--tr); }
+    #navbar.scrolled { background: rgba(255,255,255,.96); backdrop-filter: blur(14px); box-shadow: 0 2px 20px rgba(0,0,0,.07); padding: .7rem 0; }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .logo { display: flex; align-items: center; gap: .6rem; font-family: 'Nunito', sans-serif; font-size: 1.4rem; font-weight: 800; color: var(--white); transition: var(--tr); }
+    #navbar.scrolled .logo { color: var(--teal-dark); }
+    .logo-mark { width: 40px; height: 40px; background: var(--white); border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+    .logo-mark i { color: var(--teal); font-size: 1.15rem; }
+    #navbar.scrolled .logo-mark { background: var(--teal-light); }
+    .nav-links { display: flex; align-items: center; gap: 2rem; }
+    .nav-links a { font-size: .875rem; font-weight: 500; color: rgba(255,255,255,.9); transition: var(--tr); }
+    #navbar.scrolled .nav-links a { color: var(--gray-700); }
+    .nav-links a:hover { color: var(--amber) !important; }
+    .nav-book { background: var(--white) !important; color: var(--teal) !important; padding: .5rem 1.4rem !important; border-radius: 50px !important; font-family: 'Nunito', sans-serif !important; font-weight: 700 !important; font-size: .875rem !important; box-shadow: var(--shadow-sm); }
+    #navbar.scrolled .nav-book { background: var(--teal) !important; color: var(--white) !important; }
+    .nav-book:hover { transform: translateY(-2px) !important; box-shadow: var(--shadow-md) !important; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: var(--tr); }
+    #navbar.scrolled .hamburger span { background: var(--gray-900); }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--white); z-index: 999; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-family: 'Nunito', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--gray-900); }
+    .mobile-menu a:hover { color: var(--teal); }
+    .mobile-close { position: absolute; top: 1.5rem; right: 1.5rem; background: var(--gray-100); border: none; width: 40px; height: 40px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--gray-700); }
+
+    /* ===== HERO ===== */
+    #hero { min-height: 100vh; background: linear-gradient(145deg, #064e3b 0%, #0d9488 50%, #0ea5e9 100%); display: flex; align-items: center; padding: 7rem 0 4rem; position: relative; overflow: hidden; }
+    #hero::before { content: ''; position: absolute; top: -10%; right: -8%; width: 550px; height: 550px; background: rgba(255,255,255,.06); border-radius: 50%; }
+    #hero::after { content: ''; position: absolute; bottom: -12%; left: -6%; width: 450px; height: 450px; background: rgba(255,255,255,.04); border-radius: 50%; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 3rem; position: relative; z-index: 1; }
+    .hero-badge { display: inline-flex; align-items: center; gap: .5rem; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25); backdrop-filter: blur(8px); color: var(--white); font-size: .78rem; font-weight: 600; padding: .4rem 1rem; border-radius: 50px; margin-bottom: 1.25rem; }
+    .hero-badge .pulse { width: 8px; height: 8px; background: #34d399; border-radius: 50%; box-shadow: 0 0 0 0 rgba(52,211,153,.7); animation: pulse-anim 2s infinite; }
+    @keyframes pulse-anim { 0% { box-shadow: 0 0 0 0 rgba(52,211,153,.7); } 70% { box-shadow: 0 0 0 8px rgba(52,211,153,0); } 100% { box-shadow: 0 0 0 0 rgba(52,211,153,0); } }
+    .hero-title { font-family: 'Nunito', sans-serif; font-size: clamp(2.1rem, 4.5vw, 3.5rem); font-weight: 800; color: var(--white); line-height: 1.15; margin-bottom: 1.2rem; }
+    .hero-title .highlight { color: #fde68a; }
+    .hero-desc { color: rgba(255,255,255,.85); font-size: 1rem; line-height: 1.8; margin-bottom: 2rem; max-width: 480px; }
+    .hero-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+    .hero-stats { display: flex; gap: 2.5rem; flex-wrap: wrap; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,.2); }
+    .hstat { color: var(--white); }
+    .hstat-num { font-family: 'Nunito', sans-serif; font-size: 1.9rem; font-weight: 800; line-height: 1; display: block; }
+    .hstat-label { font-size: .77rem; opacity: .8; margin-top: .2rem; }
+
+    /* Hero right — Quick Booking Card */
+    .hero-card { background: rgba(255,255,255,.14); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,.28); border-radius: 24px; padding: 2rem; color: var(--white); }
+    .hc-title { font-family: 'Nunito', sans-serif; font-size: 1.1rem; font-weight: 800; margin-bottom: 1.5rem; display: flex; align-items: center; gap: .5rem; }
+    .hc-title i { color: #fde68a; }
+    .hc-field { margin-bottom: 1.1rem; }
+    .hc-label { display: block; font-size: .78rem; font-weight: 600; opacity: .8; margin-bottom: .4rem; }
+    .hc-input { width: 100%; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25); color: var(--white); padding: .75rem 1rem; border-radius: var(--radius-sm); font-family: 'Inter', sans-serif; font-size: .9rem; outline: none; transition: var(--tr); }
+    .hc-input::placeholder { color: rgba(255,255,255,.6); }
+    .hc-input:focus { border-color: rgba(255,255,255,.6); background: rgba(255,255,255,.2); }
+    .hc-input option { background: var(--teal-dark); color: var(--white); }
+    .hc-time-row { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-bottom: 1.2rem; }
+    .time-chip { text-align: center; padding: .55rem; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25); border-radius: 8px; font-size: .8rem; cursor: pointer; transition: var(--tr); }
+    .time-chip:hover, .time-chip.active { background: var(--white); color: var(--teal-dark); font-weight: 700; }
+    .hc-btn { width: 100%; background: var(--white); color: var(--teal-dark); border: none; padding: .85rem; border-radius: var(--radius-sm); font-family: 'Nunito', sans-serif; font-weight: 800; font-size: .95rem; cursor: pointer; transition: var(--tr); }
+    .hc-btn:hover { background: #fde68a; color: #064e3b; }
+    .floating-tag { position: absolute; background: var(--white); border-radius: 12px; padding: .65rem 1rem; box-shadow: 0 8px 24px rgba(0,0,0,.18); display: flex; align-items: center; gap: .55rem; font-size: .78rem; font-weight: 700; color: var(--gray-900); animation: floatY 3.5s ease-in-out infinite; }
+    .floating-tag.t1 { top: -1.5rem; left: -1.5rem; animation-delay: 0s; }
+    .floating-tag.t2 { bottom: -1.8rem; right: -1.8rem; animation-delay: 1.8s; }
+    @keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+
+    /* ===== STATS TICKER ===== */
+    #stats-ticker { background: var(--white); border-top: 3px solid var(--teal-light); border-bottom: 3px solid var(--teal-light); padding: 2rem 0; }
+    .ticker-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; text-align: center; }
+    .tick-item .num { font-family: 'Nunito', sans-serif; font-size: 2.2rem; font-weight: 800; color: var(--teal); line-height: 1; }
+    .tick-item .lbl { font-size: .8rem; color: var(--gray-500); margin-top: .35rem; font-weight: 500; }
+    .tick-item .icon { font-size: 1.5rem; color: var(--teal-light); margin-bottom: .4rem; }
+    .tick-item { padding: .5rem; }
+    .tick-divider { border: none; border-right: 2px solid var(--gray-200); }
+
+    /* ===== SERVICES ===== */
+    #services { padding: 5.5rem 0; background: var(--gray-50); }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.4rem; margin-top: 3rem; }
+    .svc-card { background: var(--white); border-radius: var(--radius); padding: 1.75rem 1.5rem; text-align: center; border: 2px solid transparent; box-shadow: var(--shadow-xs); transition: var(--tr); cursor: default; position: relative; overflow: hidden; }
+    .svc-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--teal), var(--emerald)); transform: scaleX(0); transition: var(--tr); }
+    .svc-card:hover { border-color: var(--teal-light); transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .svc-card:hover::after { transform: scaleX(1); }
+    .svc-icon { width: 60px; height: 60px; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; transition: var(--tr); }
+    .svc-card:hover .svc-icon { transform: scale(1.1) rotate(-6deg); }
+    .svc-card h3 { font-family: 'Nunito', sans-serif; font-size: .95rem; font-weight: 800; margin-bottom: .35rem; color: var(--gray-900); }
+    .svc-card p { font-size: .8rem; color: var(--gray-500); line-height: 1.6; }
+    .ic1 { background: #dbeafe; } .ic1 i { color: #2563eb; }
+    .ic2 { background: #dcfce7; } .ic2 i { color: #16a34a; }
+    .ic3 { background: #fce7f3; } .ic3 i { color: #db2777; }
+    .ic4 { background: #fef3c7; } .ic4 i { color: #d97706; }
+    .ic5 { background: #ede9fe; } .ic5 i { color: #7c3aed; }
+    .ic6 { background: #ccfbf1; } .ic6 i { color: #0d9488; }
+    .ic7 { background: #fee2e2; } .ic7 i { color: #dc2626; }
+    .ic8 { background: #e0f2fe; } .ic8 i { color: #0284c7; }
+
+    /* ===== DOCTORS ===== */
+    #doctors { padding: 5.5rem 0; background: var(--white); }
+    .doc-filter { display: flex; gap: .6rem; flex-wrap: wrap; margin: 2rem 0 2.5rem; }
+    .filter-btn { padding: .45rem 1.2rem; border-radius: 50px; font-family: 'Nunito', sans-serif; font-size: .82rem; font-weight: 700; border: 2px solid var(--gray-200); background: var(--white); color: var(--gray-500); cursor: pointer; transition: var(--tr); }
+    .filter-btn:hover, .filter-btn.active { border-color: var(--teal); background: var(--teal); color: var(--white); }
+    .doctors-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.6rem; }
+    .doc-card { background: var(--white); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--gray-200); box-shadow: var(--shadow-xs); transition: var(--tr); }
+    .doc-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--teal-light); }
+    .doc-img { height: 210px; background: var(--teal-soft); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+    .doc-img .bg-icon { position: absolute; bottom: -1rem; right: -1rem; font-size: 7rem; opacity: .12; color: var(--teal); }
+    .doc-avatar { width: 100px; height: 100px; border-radius: 50%; background: var(--teal-light); display: flex; align-items: center; justify-content: center; font-size: 2.8rem; border: 4px solid var(--white); box-shadow: var(--shadow-md); position: relative; z-index: 1; overflow: hidden; }
+    .doc-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .avail { position: absolute; top: .85rem; right: .85rem; display: flex; align-items: center; gap: .3rem; font-size: .7rem; font-weight: 700; padding: .22rem .65rem; border-radius: 50px; z-index: 2; }
+    .avail.yes { background: rgba(16,185,129,.15); color: #065f46; border: 1px solid rgba(16,185,129,.35); }
+    .avail.no { background: rgba(239,68,68,.12); color: #991b1b; border: 1px solid rgba(239,68,68,.3); }
+    .avail .dot { width: 6px; height: 6px; border-radius: 50%; }
+    .avail.yes .dot { background: #10b981; }
+    .avail.no .dot { background: #ef4444; }
+    .doc-body { padding: 1.4rem; }
+    .doc-body h3 { font-family: 'Nunito', sans-serif; font-size: 1rem; font-weight: 800; margin-bottom: .15rem; }
+    .doc-spec { color: var(--teal); font-size: .8rem; font-weight: 600; margin-bottom: .6rem; }
+    .doc-meta { display: flex; gap: .9rem; font-size: .78rem; color: var(--gray-500); margin-bottom: .9rem; }
+    .doc-meta span { display: flex; align-items: center; gap: .3rem; }
+    .doc-meta i { color: var(--teal); }
+    .doc-rating { display: flex; align-items: center; gap: .3rem; font-size: .78rem; margin-bottom: 1rem; }
+    .stars { color: var(--amber); letter-spacing: .04em; }
+    .doc-rating span { color: var(--gray-500); }
+    .doc-btn { width: 100%; justify-content: center; }
+
+    /* ===== APPOINTMENT WIZARD ===== */
+    #appointment { padding: 5.5rem 0; background: linear-gradient(145deg, #064e3b 0%, #0d9488 55%, #0ea5e9 100%); position: relative; overflow: hidden; }
+    #appointment::before { content: ''; position: absolute; top: -15%; right: -8%; width: 500px; height: 500px; background: rgba(255,255,255,.05); border-radius: 50%; }
+    .appt-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 4rem; align-items: center; position: relative; z-index: 1; }
+    .appt-left h2 { font-family: 'Nunito', sans-serif; font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 800; color: var(--white); margin-bottom: 1rem; }
+    .appt-left p { color: rgba(255,255,255,.8); font-size: .95rem; line-height: 1.8; margin-bottom: 2rem; }
+    .appt-feature { display: flex; align-items: flex-start; gap: .75rem; margin-bottom: 1.1rem; }
+    .apf-icon { width: 40px; height: 40px; background: rgba(255,255,255,.15); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--white); flex-shrink: 0; }
+    .apf-text h4 { color: var(--white); font-size: .88rem; font-weight: 700; font-family: 'Nunito', sans-serif; }
+    .apf-text p { color: rgba(255,255,255,.7); font-size: .8rem; }
+
+    /* Wizard */
+    .wizard-card { background: var(--white); border-radius: 22px; padding: 2.5rem; box-shadow: 0 24px 60px rgba(0,0,0,.22); }
+    .wizard-card h3 { font-family: 'Nunito', sans-serif; font-size: 1.25rem; font-weight: 800; color: var(--gray-900); margin-bottom: .3rem; }
+    .wizard-card > p { font-size: .85rem; color: var(--gray-500); margin-bottom: 1.75rem; }
+    /* Steps progress */
+    .wiz-steps { display: flex; align-items: center; gap: 0; margin-bottom: 2rem; }
+    .wiz-step { display: flex; align-items: center; flex: 1; }
+    .wiz-step:last-child { flex: 0; }
+    .step-circle { width: 32px; height: 32px; border-radius: 50%; background: var(--gray-200); color: var(--gray-500); font-family: 'Nunito', sans-serif; font-size: .8rem; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: var(--tr); }
+    .step-circle.done { background: var(--teal); color: var(--white); }
+    .step-circle.active { background: var(--teal); color: var(--white); box-shadow: 0 0 0 4px rgba(13,148,136,.2); }
+    .step-line { flex: 1; height: 2px; background: var(--gray-200); transition: var(--tr); }
+    .step-line.done { background: var(--teal); }
+    .step-label { font-size: .7rem; font-weight: 600; color: var(--gray-400); text-align: center; margin-top: .3rem; white-space: nowrap; }
+    .step-label.active { color: var(--teal); }
+    /* Form steps */
+    .wiz-panel { display: none; }
+    .wiz-panel.active { display: block; }
+    .form-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .fgrp { margin-bottom: 1rem; }
+    .fgrp label { display: block; font-size: .8rem; font-weight: 600; color: var(--gray-500); margin-bottom: .4rem; }
+    .fgrp label span { color: var(--red); }
+    .fctrl { width: 100%; border: 2px solid var(--gray-200); border-radius: var(--radius-sm); padding: .72rem 1rem; font-family: 'Inter', sans-serif; font-size: .9rem; color: var(--gray-900); background: var(--white); outline: none; transition: var(--tr); }
+    .fctrl:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(13,148,136,.1); }
+    .fctrl::placeholder { color: var(--gray-400); }
+    .time-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; margin-top: .5rem; }
+    .tslot { text-align: center; padding: .55rem .3rem; border: 2px solid var(--gray-200); border-radius: 8px; font-size: .78rem; font-weight: 600; cursor: pointer; transition: var(--tr); }
+    .tslot:hover, .tslot.picked { border-color: var(--teal); background: var(--teal-light); color: var(--teal-dark); }
+    .wiz-actions { display: flex; justify-content: space-between; margin-top: 1.5rem; gap: .8rem; }
+    .btn-back { background: var(--gray-100); color: var(--gray-700); border: none; padding: .75rem 1.5rem; border-radius: 50px; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: .9rem; cursor: pointer; transition: var(--tr); }
+    .btn-back:hover { background: var(--gray-200); }
+    .wiz-success { text-align: center; padding: 1rem 0; }
+    .wiz-success i { font-size: 3.5rem; color: var(--teal); margin-bottom: 1rem; }
+    .wiz-success h4 { font-family: 'Nunito', sans-serif; font-size: 1.3rem; font-weight: 800; margin-bottom: .5rem; }
+    .wiz-success p { color: var(--gray-500); font-size: .9rem; }
+
+    /* ===== ABOUT ===== */
+    #about { padding: 5.5rem 0; background: var(--gray-50); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .about-img-wrap { position: relative; }
+    .about-img-box { background: linear-gradient(135deg, var(--teal-soft), var(--teal-light)); border-radius: 24px; height: 420px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+    .about-img-box i { font-size: 10rem; color: var(--teal); opacity: .18; }
+    .about-tag { position: absolute; background: var(--white); border-radius: 14px; padding: 1rem 1.25rem; box-shadow: var(--shadow-md); }
+    .about-tag.t1 { bottom: 2rem; left: -1.5rem; display: flex; align-items: center; gap: .75rem; }
+    .about-tag.t2 { top: 2rem; right: -1.5rem; text-align: center; }
+    .about-tag .big { font-family: 'Nunito', sans-serif; font-size: 1.6rem; font-weight: 800; color: var(--teal); line-height: 1; }
+    .about-tag .sm { font-size: .75rem; color: var(--gray-500); font-weight: 500; }
+    .about-tag .icon { width: 40px; height: 40px; background: var(--teal-light); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--teal); font-size: 1.1rem; }
+    .about-content .section-title { text-align: left; margin-bottom: .6rem; }
+    .about-content .section-label { margin-bottom: .9rem; }
+    .about-content p { color: var(--gray-500); font-size: .95rem; line-height: 1.8; margin-bottom: 1.5rem; }
+    .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-bottom: 2rem; }
+    .af-item { display: flex; align-items: center; gap: .6rem; font-size: .875rem; font-weight: 600; color: var(--gray-700); }
+    .af-item i { color: var(--teal); font-size: .9rem; }
+
+    /* ===== TESTIMONIALS ===== */
+    #testimonials { padding: 5.5rem 0; background: var(--white); }
+    .testimonial-track-outer { overflow: hidden; margin-top: 2.5rem; position: relative; }
+    .testimonial-track { display: flex; gap: 1.5rem; transition: transform .5s cubic-bezier(.25,.46,.45,.94); }
+    .tcard { min-width: calc(33.333% - 1rem); background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 1.75rem; flex-shrink: 0; position: relative; transition: var(--tr); }
+    .tcard:hover { box-shadow: var(--shadow-md); border-color: var(--teal-light); }
+    .tcard .quote-icon { font-size: 2.2rem; color: var(--teal-light); margin-bottom: .75rem; line-height: 1; }
+    .tcard p { font-size: .9rem; color: var(--gray-500); line-height: 1.75; margin-bottom: 1.25rem; }
+    .tcard-author { display: flex; align-items: center; gap: .75rem; }
+    .author-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--teal-light); color: var(--teal-dark); font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .author-name { font-family: 'Nunito', sans-serif; font-size: .9rem; font-weight: 800; }
+    .author-sub { font-size: .77rem; color: var(--gray-400); }
+    .tcard .tstars { color: var(--amber); font-size: .8rem; margin-bottom: .6rem; }
+    .carousel-nav { display: flex; align-items: center; justify-content: center; gap: .75rem; margin-top: 1.75rem; }
+    .cnav-btn { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--gray-200); background: var(--white); color: var(--gray-500); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: .9rem; transition: var(--tr); }
+    .cnav-btn:hover { border-color: var(--teal); background: var(--teal); color: var(--white); }
+    .cdot { width: 8px; height: 8px; border-radius: 50%; background: var(--gray-200); cursor: pointer; transition: var(--tr); }
+    .cdot.active { background: var(--teal); width: 24px; border-radius: 4px; }
+
+    /* ===== FAQ ===== */
+    #faq { padding: 5.5rem 0; background: var(--gray-50); }
+    .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.5rem; }
+    .faq-item { background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius-sm); overflow: hidden; transition: var(--tr); }
+    .faq-item.open { border-color: var(--teal-light); }
+    .faq-q { display: flex; align-items: center; justify-content: space-between; padding: 1.1rem 1.3rem; cursor: pointer; gap: 1rem; }
+    .faq-q span { font-family: 'Nunito', sans-serif; font-size: .9rem; font-weight: 700; color: var(--gray-900); }
+    .faq-q i { color: var(--teal); font-size: .85rem; transition: transform .3s ease; flex-shrink: 0; }
+    .faq-item.open .faq-q i { transform: rotate(180deg); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height .35s ease, padding .35s ease; padding: 0 1.3rem; }
+    .faq-a p { font-size: .875rem; color: var(--gray-500); line-height: 1.75; padding-bottom: 1.1rem; }
+    .faq-item.open .faq-a { max-height: 200px; }
+
+    /* ===== CONTACT ===== */
+    #contact { padding: 5.5rem 0; background: var(--white); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 3.5rem; align-items: start; margin-top: 3rem; }
+    .contact-info-card { background: var(--teal-soft); border-radius: var(--radius); padding: 2rem; }
+    .ci-item { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; }
+    .ci-item:last-child { margin-bottom: 0; }
+    .ci-icon { width: 44px; height: 44px; background: var(--white); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--teal); font-size: 1rem; flex-shrink: 0; box-shadow: var(--shadow-sm); }
+    .ci-text h4 { font-family: 'Nunito', sans-serif; font-size: .9rem; font-weight: 800; color: var(--gray-900); margin-bottom: .2rem; }
+    .ci-text p { font-size: .85rem; color: var(--gray-500); line-height: 1.6; }
+    .hours-table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; font-size: .85rem; }
+    .hours-table th { text-align: left; padding: .5rem .75rem; background: var(--teal-light); color: var(--teal-dark); font-family: 'Nunito', sans-serif; font-weight: 700; font-size: .78rem; }
+    .hours-table td { padding: .55rem .75rem; border-bottom: 1px solid var(--gray-100); color: var(--gray-700); }
+    .hours-table tr:last-child td { border-bottom: none; }
+    .open-tag { background: rgba(16,185,129,.15); color: #065f46; font-size: .72rem; font-weight: 700; padding: .15rem .5rem; border-radius: 50px; }
+    .closed-tag { background: rgba(239,68,68,.12); color: #991b1b; font-size: .72rem; font-weight: 700; padding: .15rem .5rem; border-radius: 50px; }
+    /* Map placeholder */
+    .map-box { border-radius: var(--radius); overflow: hidden; border: 2px solid var(--gray-200); margin-top: 1.5rem; height: 200px; background: var(--gray-100); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: .5rem; color: var(--gray-400); font-size: .85rem; }
+    .map-box i { font-size: 2.5rem; color: var(--teal); opacity: .5; }
+    /* Contact form */
+    .contact-form { background: var(--gray-50); border-radius: var(--radius); padding: 2rem; border: 1px solid var(--gray-200); }
+    .contact-form h3 { font-family: 'Nunito', sans-serif; font-size: 1.15rem; font-weight: 800; margin-bottom: 1.5rem; color: var(--gray-900); }
+
+    /* ===== FOOTER ===== */
+    footer { background: var(--gray-900); color: rgba(255,255,255,.7); padding: 3.5rem 0 1.5rem; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2.5rem; margin-bottom: 2.5rem; }
+    .footer-brand .logo { color: var(--white); margin-bottom: 1rem; }
+    .footer-brand .logo-mark { background: rgba(255,255,255,.1); }
+    .footer-brand .logo-mark i { color: var(--teal); }
+    .footer-brand p { font-size: .85rem; line-height: 1.75; max-width: 280px; }
+    .footer-brand .social-row { display: flex; gap: .65rem; margin-top: 1.25rem; }
+    .soc-btn { width: 36px; height: 36px; background: rgba(255,255,255,.08); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,.7); font-size: .9rem; transition: var(--tr); }
+    .soc-btn:hover { background: var(--teal); color: var(--white); }
+    .footer-col h4 { font-family: 'Nunito', sans-serif; font-size: .9rem; font-weight: 800; color: var(--white); margin-bottom: 1rem; }
+    .footer-col ul li { margin-bottom: .6rem; }
+    .footer-col ul li a { font-size: .84rem; color: rgba(255,255,255,.6); transition: var(--tr); }
+    .footer-col ul li a:hover { color: var(--teal); padding-left: 4px; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding-top: 1.25rem; display: flex; justify-content: space-between; align-items: center; font-size: .82rem; flex-wrap: wrap; gap: .5rem; }
+    /* Newsletter */
+    .newsletter-row { display: flex; gap: .5rem; margin-top: .75rem; }
+    .newsletter-input { flex: 1; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); color: var(--white); padding: .6rem 1rem; border-radius: 50px; font-family: 'Inter', sans-serif; font-size: .82rem; outline: none; }
+    .newsletter-input::placeholder { color: rgba(255,255,255,.4); }
+    .newsletter-input:focus { border-color: var(--teal); }
+    .newsletter-btn { background: var(--teal); color: var(--white); border: none; padding: .6rem 1rem; border-radius: 50px; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: .82rem; cursor: pointer; transition: var(--tr); white-space: nowrap; }
+    .newsletter-btn:hover { background: var(--teal-dark); }
+
+    /* ===== WHATSAPP FLOAT ===== */
+    .wa-float { position: fixed; bottom: 2rem; left: 2rem; z-index: 900; display: flex; align-items: center; gap: .75rem; background: #25d366; color: var(--white); padding: .75rem 1.25rem; border-radius: 50px; box-shadow: 0 6px 24px rgba(37,211,102,.4); font-family: 'Nunito', sans-serif; font-size: .875rem; font-weight: 700; transition: var(--tr); }
+    .wa-float:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 10px 30px rgba(37,211,102,.5); }
+    .wa-float i { font-size: 1.2rem; }
+
+    /* ===== SCROLL TOP ===== */
+    #scroll-top { position: fixed; bottom: 2rem; right: 2rem; z-index: 900; width: 44px; height: 44px; background: var(--teal); color: var(--white); border: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; cursor: pointer; box-shadow: var(--shadow-md); transition: var(--tr); opacity: 0; pointer-events: none; }
+    #scroll-top.visible { opacity: 1; pointer-events: auto; }
+    #scroll-top:hover { background: var(--teal-dark); transform: translateY(-3px); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .appt-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-desc { margin: 0 auto 2rem; }
+      .hero-actions { justify-content: center; }
+      .hero-stats { justify-content: center; }
+      .hero-visual { display: none; }
+      .ticker-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-img-wrap { order: -1; }
+      .about-img-box { height: 280px; }
+      .about-tag.t1, .about-tag.t2 { display: none; }
+      .faq-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .form-row2 { grid-template-columns: 1fr; }
+      .tcard { min-width: calc(100% - 0px); }
+      .services-grid { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+    }
+    @media (max-width: 480px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      .ticker-grid { grid-template-columns: repeat(2, 1fr); }
+      .time-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Scroll progress bar -->
+<div id="scroll-progress"></div>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="closeMobile()"><i class="fa-solid fa-xmark"></i></button>
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#doctors" onclick="closeMobile()">Doctors</a>
+  <a href="#about" onclick="closeMobile()">About Us</a>
+  <a href="#testimonials" onclick="closeMobile()">Reviews</a>
+  <a href="#faq" onclick="closeMobile()">FAQ</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+  <a href="#appointment" class="btn btn-primary" onclick="closeMobile()">Book Appointment</a>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="container nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-mark"><i class="fa-solid fa-heart-pulse"></i></div>
+      HealthBridge
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#doctors">Doctors</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#appointment" class="nav-book">Book Appointment</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMobile()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-left">
+        <div class="hero-badge"><div class="pulse"></div> NABH Accredited Clinic</div>
+        <h1 class="hero-title">Your Health Deserves<br><span class="highlight">Advanced Care</span><br>You Can Trust.</h1>
+        <p class="hero-desc">HealthBridge brings together experienced specialists and modern diagnostic technology — giving Nagaon's families world-class medical care right at their doorstep.</p>
+        <div class="hero-actions">
+          <button class="btn btn-white" onclick="scrollTo('#appointment')"><i class="fa-solid fa-calendar-check"></i> Book Appointment</button>
+          <button class="btn btn-outline" style="border-color:rgba(255,255,255,.6);color:var(--white);" onclick="scrollTo('#doctors')"><i class="fa-solid fa-user-doctor"></i> Our Doctors</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hstat"><span class="hstat-num" data-count="12">0</span><div class="hstat-label">Years of Service</div></div>
+          <div class="hstat"><span class="hstat-num" data-count="30">0</span><div class="hstat-label">+ Specialist Doctors</div></div>
+          <div class="hstat"><span class="hstat-num" data-count="45000">0</span><div class="hstat-label">Patients Treated</div></div>
+          <div class="hstat"><span class="hstat-num" data-count="97">0</span><div class="hstat-label">% Satisfaction Rate</div></div>
+        </div>
+      </div>
+      <div class="hero-visual" style="position:relative;">
+        <div class="floating-tag t1"><i class="fa-solid fa-check-circle" style="color:#10b981;font-size:1.1rem;"></i> Appointment Confirmed</div>
+        <div class="hero-card">
+          <div class="hc-title"><i class="fa-solid fa-calendar-plus"></i> Quick Appointment</div>
+          <div class="hc-field">
+            <label class="hc-label">Select Specialty</label>
+            <select class="hc-input">
+              <option>General Medicine</option>
+              <option>Cardiology</option>
+              <option>Pediatrics</option>
+              <option>Orthopedics</option>
+              <option>Dermatology</option>
+              <option>Gynecology</option>
+            </select>
+          </div>
+          <div class="hc-field">
+            <label class="hc-label">Preferred Date</label>
+            <input type="date" class="hc-input" />
+          </div>
+          <div class="hc-field">
+            <label class="hc-label">Preferred Time</label>
+            <div class="hc-time-row">
+              <div class="time-chip active" onclick="pickTime(this)">9:00 AM</div>
+              <div class="time-chip" onclick="pickTime(this)">11:00 AM</div>
+              <div class="time-chip" onclick="pickTime(this)">2:00 PM</div>
+              <div class="time-chip" onclick="pickTime(this)">4:30 PM</div>
+            </div>
+          </div>
+          <button class="hc-btn" onclick="scrollTo('#appointment')"><i class="fa-solid fa-arrow-right"></i> Continue Booking</button>
+        </div>
+        <div class="floating-tag t2"><i class="fa-solid fa-star" style="color:#f59e0b;font-size:1.1rem;"></i> 4.8 / 5 Rating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS TICKER -->
+<div id="stats-ticker">
+  <div class="container">
+    <div class="ticker-grid">
+      <div class="tick-item">
+        <div class="icon"><i class="fa-solid fa-hospital"></i></div>
+        <div class="num" data-count="8">0</div>
+        <div class="lbl">Clinic Branches</div>
+      </div>
+      <div class="tick-item tick-divider">
+        <div class="icon"><i class="fa-solid fa-flask"></i></div>
+        <div class="num" data-count="120">0</div>
+        <div class="lbl">Diagnostic Tests</div>
+      </div>
+      <div class="tick-item tick-divider">
+        <div class="icon"><i class="fa-solid fa-clock"></i></div>
+        <div class="num" data-count="24">0</div>
+        <div class="lbl">Hour Emergency</div>
+      </div>
+      <div class="tick-item tick-divider">
+        <div class="icon"><i class="fa-solid fa-award"></i></div>
+        <div class="num" data-count="15">0</div>
+        <div class="lbl">Awards Won</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-label"><i class="fa-solid fa-stethoscope"></i> What We Offer</div>
+      <h2 class="section-title">Comprehensive Medical Services</h2>
+      <p class="section-sub">From preventive care to advanced specialties — everything your family needs under one roof.</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card reveal"><div class="svc-icon ic1"><i class="fa-solid fa-heart-pulse"></i></div><h3>Cardiology</h3><p>ECG, Echo, stress tests & heart disease management by senior cardiologists.</p></div>
+      <div class="svc-card reveal"><div class="svc-icon ic2"><i class="fa-solid fa-child"></i></div><h3>Pediatrics</h3><p>Comprehensive child health care from newborn check-ups to adolescent wellness.</p></div>
+      <div class="svc-card reveal"><div class="svc-icon ic3"><i class="fa-solid fa-person-pregnant"></i></div><h3>Gynecology</h3><p>Antenatal care, PCOS management, and complete women's health services.</p></div>
+      <div class="svc-card reveal"><div class="svc-icon ic4"><i class="fa-solid fa-bone"></i></div><h3>Orthopedics</h3><p>Joint pain, sports injuries, fracture management & physiotherapy referrals.</p></div>
+      <div class="svc-card reveal"><div class="svc-icon ic5"><i class="fa-solid fa-brain"></i></div><h3>Neurology</h3><p>Headache, epilepsy, stroke care and neurology consultations with specialists.</p></div>
+      <div class="svc-card reveal"><div class="svc-icon ic6"><i class="fa-solid fa-flask-vial"></i></div><h3>Diagnostics Lab</h3><p>NABL-certified pathology lab with 120+ tests and same-day report delivery.</p></div>
+      <div class="svc-card reveal"><div class="svc-icon ic7"><i class="fa-solid fa-eye"></i></div><h3>Ophthalmology</h3><p>Eye exams, vision correction, cataract screening and diabetic eye care.</p></div>
+      <div class="svc-card reveal"><div class="svc-icon ic8"><i class="fa-solid fa-x-ray"></i></div><h3>Radiology</h3><p>Digital X-Ray, Ultrasound, CT scan with quick turnaround and expert reports.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTORS -->
+<section id="doctors">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-label"><i class="fa-solid fa-user-doctor"></i> Our Team</div>
+      <h2 class="section-title">Meet Our Expert Doctors</h2>
+      <p class="section-sub">Board-certified specialists committed to delivering the highest standard of patient care.</p>
+    </div>
+    <div class="doc-filter reveal">
+      <button class="filter-btn active" onclick="filterDoc(this,'all')">All</button>
+      <button class="filter-btn" onclick="filterDoc(this,'cardiology')">Cardiology</button>
+      <button class="filter-btn" onclick="filterDoc(this,'pediatrics')">Pediatrics</button>
+      <button class="filter-btn" onclick="filterDoc(this,'gynecology')">Gynecology</button>
+      <button class="filter-btn" onclick="filterDoc(this,'orthopedics')">Orthopedics</button>
+      <button class="filter-btn" onclick="filterDoc(this,'neurology')">Neurology</button>
+    </div>
+    <div class="doctors-grid" id="docGrid">
+      <!-- Doctor cards injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- APPOINTMENT WIZARD -->
+<section id="appointment">
+  <div class="container">
+    <div class="appt-grid">
+      <div class="appt-left reveal-left">
+        <div class="section-label" style="background:rgba(255,255,255,.2);color:var(--white);"><i class="fa-solid fa-calendar-check"></i> Book Now</div>
+        <h2>Schedule Your Visit in 3 Easy Steps</h2>
+        <p>Fill in a few details and our care team will confirm your appointment within the hour. No waiting, no hassle.</p>
+        <div class="appt-feature"><div class="apf-icon"><i class="fa-solid fa-clock"></i></div><div class="apf-text"><h4>Instant Confirmation</h4><p>Get SMS & email confirmation right away</p></div></div>
+        <div class="appt-feature"><div class="apf-icon"><i class="fa-solid fa-bell"></i></div><div class="apf-text"><h4>Reminder Alerts</h4><p>Timely reminders 24 hrs before your visit</p></div></div>
+        <div class="appt-feature"><div class="apf-icon"><i class="fa-solid fa-rotate-left"></i></div><div class="apf-text"><h4>Easy Rescheduling</h4><p>Reschedule anytime, hassle-free</p></div></div>
+        <div class="appt-feature"><div class="apf-icon"><i class="fa-brands fa-whatsapp"></i></div><div class="apf-text"><h4>WhatsApp Support</h4><p>Chat with our team directly on WhatsApp</p></div></div>
+      </div>
+      <div class="reveal-right">
+        <div class="wizard-card">
+          <h3>Book an Appointment</h3>
+          <p>Fill in the details below — takes less than 2 minutes.</p>
+
+          <!-- Step progress -->
+          <div style="display:flex;flex-direction:column;">
+            <div class="wiz-steps" id="wizSteps">
+              <div class="wiz-step"><div class="step-circle active" id="sc1">1</div><div class="step-line" id="sl1"></div></div>
+              <div class="wiz-step"><div class="step-circle" id="sc2">2</div><div class="step-line" id="sl2"></div></div>
+              <div class="wiz-step"><div class="step-circle" id="sc3">3</div></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:1.5rem;">
+              <span class="step-label active" id="sl-lbl1">Your Info</span>
+              <span class="step-label" id="sl-lbl2">Schedule</span>
+              <span class="step-label" id="sl-lbl3">Confirm</span>
+            </div>
+          </div>
+
+          <!-- Step 1 -->
+          <div class="wiz-panel active" id="wp1">
+            <div class="form-row2">
+              <div class="fgrp">
+                <label>Full Name <span>*</span></label>
+                <input class="fctrl" id="w-name" type="text" placeholder="Your full name" />
+              </div>
+              <div class="fgrp">
+                <label>Mobile Number <span>*</span></label>
+                <input class="fctrl" id="w-phone" type="tel" placeholder="+91 98765 43210" />
+              </div>
+            </div>
+            <div class="fgrp">
+              <label>Email Address</label>
+              <input class="fctrl" id="w-email" type="email" placeholder="yourname@email.com" />
+            </div>
+            <div class="fgrp">
+              <label>Select Specialty <span>*</span></label>
+              <select class="fctrl" id="w-dept">
+                <option value="">-- Choose a specialty --</option>
+                <option>General Medicine</option>
+                <option>Cardiology</option>
+                <option>Pediatrics</option>
+                <option>Orthopedics</option>
+                <option>Gynecology</option>
+                <option>Neurology</option>
+                <option>Ophthalmology</option>
+                <option>Dermatology</option>
+              </select>
+            </div>
+            <div class="wiz-actions">
+              <span></span>
+              <button class="btn btn-primary" onclick="wizNext(1)">Next <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="wiz-panel" id="wp2">
+            <div class="form-row2">
+              <div class="fgrp">
+                <label>Preferred Date <span>*</span></label>
+                <input class="fctrl" id="w-date" type="date" />
+              </div>
+              <div class="fgrp">
+                <label>Select Doctor</label>
+                <select class="fctrl" id="w-doc">
+                  <option>Dr. Ranjit Sharma (General)</option>
+                  <option>Dr. Priya Borah (Cardiology)</option>
+                  <option>Dr. Hemanta Das (Pediatrics)</option>
+                  <option>Dr. Ankita Gogoi (Gynecology)</option>
+                  <option>Dr. Sanjay Hazarika (Ortho)</option>
+                </select>
+              </div>
+            </div>
+            <div class="fgrp">
+              <label>Select Time Slot <span>*</span></label>
+              <div class="time-grid" id="timeGrid">
+                <div class="tslot" onclick="pickSlot(this)">9:00 AM</div>
+                <div class="tslot" onclick="pickSlot(this)">10:00 AM</div>
+                <div class="tslot" onclick="pickSlot(this)">11:00 AM</div>
+                <div class="tslot" onclick="pickSlot(this)">12:00 PM</div>
+                <div class="tslot" onclick="pickSlot(this)">2:00 PM</div>
+                <div class="tslot" onclick="pickSlot(this)">3:00 PM</div>
+                <div class="tslot" onclick="pickSlot(this)">4:00 PM</div>
+                <div class="tslot" onclick="pickSlot(this)">5:00 PM</div>
+              </div>
+            </div>
+            <div class="wiz-actions">
+              <button class="btn-back" onclick="wizBack(2)"><i class="fa-solid fa-arrow-left"></i> Back</button>
+              <button class="btn btn-primary" onclick="wizNext(2)">Next <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="wiz-panel" id="wp3">
+            <div class="fgrp">
+              <label>Reason for Visit</label>
+              <input class="fctrl" type="text" id="w-reason" placeholder="Brief description (optional)" />
+            </div>
+            <div class="fgrp">
+              <label>Any existing medical conditions?</label>
+              <textarea class="fctrl" rows="3" id="w-notes" placeholder="Diabetes, hypertension, allergies…" style="resize:none;"></textarea>
+            </div>
+            <div style="background:var(--teal-soft);border-radius:var(--radius-sm);padding:1rem;font-size:.82rem;color:var(--gray-700);margin-bottom:1rem;">
+              <i class="fa-solid fa-circle-info" style="color:var(--teal);margin-right:.4rem;"></i>
+              Our care team will call you to confirm your slot. You'll also receive a WhatsApp reminder.
+            </div>
+            <div class="wiz-actions">
+              <button class="btn-back" onclick="wizBack(3)"><i class="fa-solid fa-arrow-left"></i> Back</button>
+              <button class="btn btn-primary" onclick="wizSubmit()"><i class="fa-solid fa-check"></i> Confirm Booking</button>
+            </div>
+          </div>
+
+          <!-- Success -->
+          <div class="wiz-panel" id="wp-success">
+            <div class="wiz-success">
+              <i class="fa-solid fa-circle-check"></i>
+              <h4>Appointment Booked!</h4>
+              <p>Thank you, <strong id="s-name"></strong>! Your appointment request has been received. Our team will contact you within 30 minutes to confirm your slot.</p>
+              <button class="btn btn-primary" style="margin-top:1.5rem;" onclick="resetWiz()">Book Another</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap reveal-left">
+        <div class="about-img-box">
+          <i class="fa-solid fa-hospital-user"></i>
+        </div>
+        <div class="about-tag t1">
+          <div class="icon"><i class="fa-solid fa-award"></i></div>
+          <div><div class="big">12+</div><div class="sm">Years of Excellence</div></div>
+        </div>
+        <div class="about-tag t2">
+          <div class="big">45K+</div>
+          <div class="sm">Happy Patients</div>
+        </div>
+      </div>
+      <div class="about-content reveal-right">
+        <div class="section-label"><i class="fa-solid fa-info-circle"></i> About HealthBridge</div>
+        <h2 class="section-title">Trusted Healthcare for Nagaon &amp; Assam</h2>
+        <p>Founded in 2013, HealthBridge Clinic has grown into one of Nagaon's most trusted multi-specialty hospitals. Our team of 30+ specialists combine years of experience with compassion-first care — treating every patient like family.</p>
+        <p>From state-of-the-art diagnostic facilities to affordable treatment plans, we believe quality healthcare should be accessible to every family in Assam.</p>
+        <div class="about-features">
+          <div class="af-item"><i class="fa-solid fa-check-circle"></i> NABH Certified Facility</div>
+          <div class="af-item"><i class="fa-solid fa-check-circle"></i> 24/7 Emergency Services</div>
+          <div class="af-item"><i class="fa-solid fa-check-circle"></i> NABL Certified Laboratory</div>
+          <div class="af-item"><i class="fa-solid fa-check-circle"></i> Cashless Insurance</div>
+          <div class="af-item"><i class="fa-solid fa-check-circle"></i> On-Site Pharmacy</div>
+          <div class="af-item"><i class="fa-solid fa-check-circle"></i> Affordable Packages</div>
+        </div>
+        <a href="#appointment" class="btn btn-primary"><i class="fa-solid fa-calendar-check"></i> Book Appointment</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-label"><i class="fa-solid fa-quote-left"></i> Patient Reviews</div>
+      <h2 class="section-title">What Our Patients Say</h2>
+      <p class="section-sub">Real stories from real patients across Nagaon and Assam who trust HealthBridge.</p>
+    </div>
+    <div class="testimonial-track-outer reveal">
+      <div class="testimonial-track" id="testTrack">
+        <div class="tcard"><div class="tstars">★★★★★</div><div class="quote-icon">❝</div><p>"I had my mother's cardiac check-up done here. The doctors were incredibly thorough, and the whole process was so smooth. We got the reports same day. Very impressed."</p><div class="tcard-author"><div class="author-avatar">R</div><div><div class="author-name">Rupa Bora</div><div class="author-sub">Nagaon, Assam</div></div></div></div>
+        <div class="tcard"><div class="tstars">★★★★★</div><div class="quote-icon">❝</div><p>"The pediatric team here is outstanding. Dr. Das took so much care explaining my child's condition. The clinic is clean, modern, and the staff are super helpful and friendly."</p><div class="tcard-author"><div class="author-avatar">A</div><div><div class="author-name">Amit Kalita</div><div class="author-sub">Kampur, Assam</div></div></div></div>
+        <div class="tcard"><div class="tstars">★★★★☆</div><div class="quote-icon">❝</div><p>"Online booking is a lifesaver! I booked an appointment at 10pm and got a WhatsApp confirmation instantly. Visited next morning with no wait time. Highly recommended."</p><div class="tcard-author"><div class="author-avatar">P</div><div><div class="author-name">Puja Saikia</div><div class="author-sub">Hojai, Assam</div></div></div></div>
+        <div class="tcard"><div class="tstars">★★★★★</div><div class="quote-icon">❝</div><p>"Been coming to HealthBridge for 5 years. The doctors actually listen and the lab results are always accurate. Fees are also reasonable compared to other clinics in the area."</p><div class="tcard-author"><div class="author-avatar">S</div><div><div class="author-name">Sunil Nath</div><div class="author-sub">Nagaon Town</div></div></div></div>
+        <div class="tcard"><div class="tstars">★★★★★</div><div class="quote-icon">❝</div><p>"Dr. Gogoi handled my wife's case with so much patience and expertise. We came from Morigaon specifically for this clinic. The gynecology department is top-notch."</p><div class="tcard-author"><div class="author-avatar">D</div><div><div class="author-name">Dipak Hazarika</div><div class="author-sub">Morigaon, Assam</div></div></div></div>
+        <div class="tcard"><div class="tstars">★★★★★</div><div class="quote-icon">❝</div><p>"Cashless treatment made it stress-free. The insurance desk team was very helpful and made sure everything was processed smoothly. Thank you HealthBridge!"</p><div class="tcard-author"><div class="author-avatar">M</div><div><div class="author-name">Manisha Deka</div><div class="author-sub">Jagiroad, Assam</div></div></div></div>
+      </div>
+    </div>
+    <div class="carousel-nav" id="carouselNav">
+      <button class="cnav-btn" onclick="carouselPrev()"><i class="fa-solid fa-chevron-left"></i></button>
+      <div class="cdot active" onclick="goSlide(0)"></div>
+      <div class="cdot" onclick="goSlide(1)"></div>
+      <div class="cdot" onclick="goSlide(2)"></div>
+      <button class="cnav-btn" onclick="carouselNext()"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-label"><i class="fa-solid fa-circle-question"></i> FAQ</div>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-sub">Everything you need to know before your visit to HealthBridge Clinic.</p>
+    </div>
+    <div class="faq-grid reveal">
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>How do I book an appointment?</span><i class="fa-solid fa-chevron-down"></i></div><div class="faq-a"><p>You can book online through our website 24/7, call us at +91 94350 XXXXX, or walk in directly. Online bookings get priority slot allocation.</p></div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>Is the lab NABL certified?</span><i class="fa-solid fa-chevron-down"></i></div><div class="faq-a"><p>Yes, our in-house pathology laboratory is fully NABL certified with 120+ diagnostic tests. Same-day reports are available for most common tests.</p></div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>Do you accept cashless insurance?</span><i class="fa-solid fa-chevron-down"></i></div><div class="faq-a"><p>Yes, we are empanelled with major insurance providers including CGHS, ECHS, and all leading private health insurance companies.</p></div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>What are your emergency services?</span><i class="fa-solid fa-chevron-down"></i></div><div class="faq-a"><p>Our emergency department is open 24 hours, 7 days a week. We have ambulance services and a dedicated emergency response team on standby.</p></div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>Can I reschedule or cancel my appointment?</span><i class="fa-solid fa-chevron-down"></i></div><div class="faq-a"><p>Absolutely. You can reschedule or cancel your appointment up to 2 hours before your slot via WhatsApp, phone call, or through our booking system.</p></div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>Are consultations available for children?</span><i class="fa-solid fa-chevron-down"></i></div><div class="faq-a"><p>Yes, we have a dedicated pediatrics department with child-friendly facilities. Our pediatricians handle newborns, toddlers, and adolescents.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-label"><i class="fa-solid fa-location-dot"></i> Get in Touch</div>
+      <h2 class="section-title">Find Us &amp; Reach Out</h2>
+      <p class="section-sub">We're here for you — visit us, call us, or send a message anytime.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="reveal-left">
+        <div class="contact-info-card">
+          <div class="ci-item"><div class="ci-icon"><i class="fa-solid fa-location-dot"></i></div><div class="ci-text"><h4>Our Address</h4><p>MG Road, Near DC Office,<br>Nagaon — 782001, Assam</p></div></div>
+          <div class="ci-item"><div class="ci-icon"><i class="fa-solid fa-phone"></i></div><div class="ci-text"><h4>Phone &amp; WhatsApp</h4><p>+91 94350 XXXXX<br>+91 87650 XXXXX</p></div></div>
+          <div class="ci-item"><div class="ci-icon"><i class="fa-solid fa-envelope"></i></div><div class="ci-text"><h4>Email</h4><p>info@healthbridgeclinic.in<br>appointments@healthbridgeclinic.in</p></div></div>
+        </div>
+        <table class="hours-table">
+          <tr><th>Day</th><th>Morning</th><th>Evening</th><th>Status</th></tr>
+          <tr><td>Mon – Fri</td><td>9:00 AM – 1:00 PM</td><td>5:00 PM – 9:00 PM</td><td><span class="open-tag">Open</span></td></tr>
+          <tr><td>Saturday</td><td>9:00 AM – 2:00 PM</td><td>—</td><td><span class="open-tag">Open</span></td></tr>
+          <tr><td>Sunday</td><td>Emergency Only</td><td>—</td><td><span class="closed-tag">Limited</span></td></tr>
+        </table>
+        <div class="map-box"><i class="fa-solid fa-map-location-dot"></i><span>Google Map — Nagaon, Assam</span></div>
+      </div>
+      <div class="reveal-right">
+        <div class="contact-form">
+          <h3><i class="fa-solid fa-envelope" style="color:var(--teal);margin-right:.5rem;"></i>Send Us a Message</h3>
+          <div class="form-row2">
+            <div class="fgrp"><label>Your Name</label><input class="fctrl" type="text" placeholder="Full name" /></div>
+            <div class="fgrp"><label>Phone</label><input class="fctrl" type="tel" placeholder="+91 XXXXX XXXXX" /></div>
+          </div>
+          <div class="fgrp"><label>Email</label><input class="fctrl" type="email" placeholder="your@email.com" /></div>
+          <div class="fgrp"><label>Subject</label><input class="fctrl" type="text" placeholder="e.g. Appointment inquiry" /></div>
+          <div class="fgrp"><label>Message</label><textarea class="fctrl" rows="4" placeholder="Type your message here…" style="resize:none;"></textarea></div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="this.innerHTML='<i class=\'fa-solid fa-check\'></i> Message Sent!';this.style.background='#10b981';"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo"><div class="logo-mark"><i class="fa-solid fa-heart-pulse"></i></div> HealthBridge</a>
+        <p style="margin-top:.75rem;">Nagaon's trusted multi-specialty clinic delivering advanced, affordable healthcare to every family since 2013.</p>
+        <div class="social-row">
+          <a href="#" class="soc-btn"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="soc-btn"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="soc-btn"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="#" class="soc-btn"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#services">Our Services</a></li>
+          <li><a href="#doctors">Meet Doctors</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#testimonials">Patient Reviews</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Departments</h4>
+        <ul>
+          <li><a href="#">Cardiology</a></li>
+          <li><a href="#">Pediatrics</a></li>
+          <li><a href="#">Gynecology</a></li>
+          <li><a href="#">Orthopedics</a></li>
+          <li><a href="#">Neurology</a></li>
+          <li><a href="#">Radiology</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Newsletter</h4>
+        <p style="font-size:.82rem;margin-bottom:.75rem;color:rgba(255,255,255,.55);">Get health tips &amp; appointment updates straight to your inbox.</p>
+        <div class="newsletter-row">
+          <input class="newsletter-input" type="email" placeholder="Your email" />
+          <button class="newsletter-btn">Subscribe</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 HealthBridge Clinic, Nagaon, Assam. All rights reserved.</span>
+      <span><a href="#" style="color:rgba(255,255,255,.5);margin-right:1rem;">Privacy Policy</a><a href="#" style="color:rgba(255,255,255,.5);">Terms of Use</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a class="wa-float" href="https://wa.me/919435000000" target="_blank">
+  <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+</a>
+
+<!-- SCROLL TO TOP -->
+<button id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fa-solid fa-arrow-up"></i></button>
+
+<script>
+  // ── Doctor Data ──
+  const doctors = [
+    { name:'Dr. Ranjit Sharma', spec:'General Medicine', exp:'18 yrs', patients:'9,200+', rating:'4.9', available:true, cat:'all', emoji:'👨‍⚕️' },
+    { name:'Dr. Priya Borah', spec:'Cardiology', exp:'14 yrs', patients:'6,400+', rating:'4.8', available:true, cat:'cardiology', emoji:'👩‍⚕️' },
+    { name:'Dr. Hemanta Das', spec:'Pediatrics', exp:'12 yrs', patients:'8,100+', rating:'5.0', available:true, cat:'pediatrics', emoji:'👨‍⚕️' },
+    { name:'Dr. Ankita Gogoi', spec:'Gynecology', exp:'10 yrs', patients:'5,800+', rating:'4.9', available:false, cat:'gynecology', emoji:'👩‍⚕️' },
+    { name:'Dr. Sanjay Hazarika', spec:'Orthopedics', exp:'16 yrs', patients:'7,300+', rating:'4.7', available:true, cat:'orthopedics', emoji:'👨‍⚕️' },
+    { name:'Dr. Minu Deka', spec:'Neurology', exp:'11 yrs', patients:'4,200+', rating:'4.8', available:true, cat:'neurology', emoji:'👩‍⚕️' },
+    { name:'Dr. Bijit Nath', spec:'Cardiology', exp:'9 yrs', patients:'3,900+', rating:'4.7', available:false, cat:'cardiology', emoji:'👨‍⚕️' },
+    { name:'Dr. Jyotisna Roy', spec:'Pediatrics', exp:'8 yrs', patients:'4,700+', rating:'4.9', available:true, cat:'pediatrics', emoji:'👩‍⚕️' },
+  ];
+
+  function renderDoctors(filter = 'all') {
+    const grid = document.getElementById('docGrid');
+    const list = filter === 'all' ? doctors : doctors.filter(d => d.cat === filter);
+    grid.innerHTML = list.map(d => `
+      <div class="doc-card">
+        <div class="doc-img">
+          <span class="avail ${d.available?'yes':'no'}"><span class="dot"></span>${d.available?'Available':'Unavailable'}</span>
+          <div class="doc-avatar">${d.emoji}</div>
+          <i class="fa-solid fa-stethoscope bg-icon"></i>
+        </div>
+        <div class="doc-body">
+          <h3>${d.name}</h3>
+          <div class="doc-spec">${d.spec}</div>
+          <div class="doc-meta">
+            <span><i class="fa-solid fa-clock"></i>${d.exp} exp.</span>
+            <span><i class="fa-solid fa-users"></i>${d.patients}</span>
+          </div>
+          <div class="doc-rating"><span class="stars">★★★★★</span><span>${d.rating} (verified)</span></div>
+          <button class="btn btn-outline doc-btn" onclick="document.getElementById('appointment').scrollIntoView({behavior:'smooth'})"><i class="fa-solid fa-calendar-check"></i> Book Now</button>
+        </div>
+      </div>
+    `).join('');
+  }
+  renderDoctors();
+
+  function filterDoc(btn, cat) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderDoctors(cat);
+  }
+
+  // ── Navbar scroll ──
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+    document.getElementById('scroll-top').classList.toggle('visible', window.scrollY > 400);
+    const scrolled = window.scrollY;
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    document.getElementById('scroll-progress').style.width = (scrolled / total * 100) + '%';
+  });
+
+  // ── Mobile menu ──
+  function toggleMobile() {
+    const hb = document.getElementById('hamburger');
+    const mm = document.getElementById('mobileMenu');
+    hb.classList.toggle('open');
+    mm.classList.toggle('open');
+  }
+  function closeMobile() {
+    document.getElementById('hamburger').classList.remove('open');
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  // ── Scroll helper ──
+  function scrollTo(id) { document.querySelector(id).scrollIntoView({ behavior: 'smooth' }); }
+
+  // ── Hero time chip ──
+  function pickTime(el) {
+    document.querySelectorAll('.time-chip').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  // ── Wizard ──
+  let currentStep = 1;
+  function showStep(n) {
+    [1,2,3,'success'].forEach(s => {
+      const panel = document.getElementById(s === 'success' ? 'wp-success' : `wp${s}`);
+      if (panel) panel.classList.toggle('active', s === n || (n === 'success' && s === 'success'));
+    });
+    if (n !== 'success') {
+      [1,2,3].forEach(i => {
+        const circ = document.getElementById(`sc${i}`);
+        const lbl = document.getElementById(`sl-lbl${i}`);
+        if (i < n) { circ.classList.add('done'); circ.innerHTML = '<i class="fa-solid fa-check" style="font-size:.7rem;"></i>'; }
+        else if (i === n) { circ.classList.add('active'); circ.classList.remove('done'); circ.innerHTML = i; }
+        else { circ.classList.remove('active','done'); circ.innerHTML = i; }
+        lbl.classList.toggle('active', i === n);
+        if (i < 3) {
+          const line = document.getElementById(`sl${i}`);
+          if (line) line.classList.toggle('done', i < n);
+        }
+      });
+    }
+  }
+  function wizNext(step) {
+    if (step === 1) {
+      const name = document.getElementById('w-name').value.trim();
+      const phone = document.getElementById('w-phone').value.trim();
+      const dept = document.getElementById('w-dept').value;
+      if (!name || !phone || !dept) { alert('Please fill in all required fields.'); return; }
+    }
+    if (step === 2) {
+      const date = document.getElementById('w-date').value;
+      const slot = document.querySelector('.tslot.picked');
+      if (!date || !slot) { alert('Please select a date and time slot.'); return; }
+    }
+    currentStep = step + 1;
+    showStep(currentStep);
+  }
+  function wizBack(step) { currentStep = step - 1; showStep(currentStep); }
+  function wizSubmit() {
+    const name = document.getElementById('w-name').value || 'Patient';
+    document.getElementById('s-name').textContent = name;
+    showStep('success');
+    document.querySelectorAll('.step-circle').forEach(c => { c.classList.add('done'); c.innerHTML = '<i class="fa-solid fa-check" style="font-size:.7rem;"></i>'; });
+  }
+  function resetWiz() {
+    document.getElementById('w-name').value = '';
+    document.getElementById('w-phone').value = '';
+    document.getElementById('w-email').value = '';
+    document.getElementById('w-dept').value = '';
+    document.getElementById('w-date').value = '';
+    document.getElementById('w-reason').value = '';
+    document.getElementById('w-notes').value = '';
+    document.querySelectorAll('.tslot').forEach(s => s.classList.remove('picked'));
+    currentStep = 1;
+    showStep(1);
+  }
+  function pickSlot(el) { document.querySelectorAll('.tslot').forEach(s => s.classList.remove('picked')); el.classList.add('picked'); }
+
+  // ── FAQ accordion ──
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(f => f.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // ── Testimonial carousel ──
+  let slideIdx = 0;
+  const perSlide = () => window.innerWidth <= 768 ? 1 : 3;
+  const totalSlides = () => Math.ceil(6 / perSlide());
+  function goSlide(idx) {
+    slideIdx = Math.max(0, Math.min(idx, totalSlides() - 1));
+    const track = document.getElementById('testTrack');
+    const cardW = track.children[0].offsetWidth + 24;
+    track.style.transform = `translateX(-${slideIdx * cardW * perSlide()}px)`;
+    document.querySelectorAll('.cdot').forEach((d, i) => d.classList.toggle('active', i === slideIdx));
+  }
+  function carouselNext() { goSlide(slideIdx + 1 >= totalSlides() ? 0 : slideIdx + 1); }
+  function carouselPrev() { goSlide(slideIdx - 1 < 0 ? totalSlides() - 1 : slideIdx - 1); }
+  setInterval(carouselNext, 5000);
+
+  // ── Counter animation ──
+  function animateCounters(entries) {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target;
+        const target = parseInt(el.getAttribute('data-count'));
+        const duration = 1800;
+        const step = target / (duration / 16);
+        let current = 0;
+        const timer = setInterval(() => {
+          current = Math.min(current + step, target);
+          el.textContent = target >= 1000 ? Math.floor(current).toLocaleString('en-IN') + (el.closest('.hstat') ? '+' : '') : Math.floor(current) + (el.closest('.hstat') ? (el.getAttribute('data-count') == '97' ? '%' : '+') : '');
+          if (current >= target) clearInterval(timer);
+        }, 16);
+        counterObs.unobserve(el);
+      }
+    });
+  }
+  const counterObs = new IntersectionObserver(animateCounters, { threshold: 0.5 });
+  document.querySelectorAll('[data-count]').forEach(el => counterObs.observe(el));
+
+  // ── Scroll reveal ──
+  const revObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); revObs.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => revObs.observe(el));
+</script>
+</body>
+</html>
